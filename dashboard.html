@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick EBill - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>Quick EBill</h1>
+                <div class="user-info">
+                    <span>Welcome <span id="welcomeUser"></span></span>
+                    <button onclick="logout()" class="logout-btn">LOGOUT 🚪</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="top-menu">
+            <ul>
+                <li><a href="#" onclick="showHome()">HOME</a></li>
+                <li><a href="#" onclick="showPayBill()">Pay Bill</a></li>
+                <li><a href="#" onclick="showRegisterComplaint()">REGISTER COMPLAINT</a></li>
+                <li><a href="#" onclick="showComplaintStatus()">COMPLAINT STATUS</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <!-- Home Section -->
+            <div id="homeSection" class="section">
+                <h2>Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <ul>
+                            <li><a href="#" onclick="showPayBill()">View & Pay Bills</a></li>
+                            <li><a href="#" onclick="showRegisterComplaint()">Register Complaint</a></li>
+                            <li><a href="#" onclick="showComplaintStatus()">Check Complaint Status</a></li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Recent Activity</h3>
+                        <p>Welcome to the Electricity Billing System</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pay Bill Section -->
+            <div id="payBillSection" class="section" style="display: none;">
+                <div class="section-header blue-header">
+                    <h2>View Bill & Pay 🔧</h2>
+                </div>
+                
+                <div class="bill-list">
+                    <table id="billsTable" class="bills-table">
+                        <thead>
+                            <tr>
+                                <th>Consumer Number</th>
+                                <th>Select</th>
+                                <th>Due Amount (₹)</th>
+                                <th>Payable (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billsTableBody">
+                        </tbody>
+                    </table>
+                    
+                    <div class="total-amount">
+                        <p><strong>Total Amount Payable ₹ <span id="totalAmount">0.00</span></strong></p>
+                    </div>
+                    
+                    <div class="payment-action">
+                        <button id="proceedToPayBtn" onclick="proceedToPayment()" class="btn-proceed" disabled>Proceed to Pay</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Section -->
+            <div id="paymentSection" class="section" style="display: none;">
+                <div class="section-header blue-header">
+                    <h2>Bill payment</h2>
+                </div>
+                
+                <div class="payment-instructions">
+                    <span>For Detailed Payment Instructions</span>
+                    <button class="btn-instructions">Click Here</button>
+                </div>
+                
+                <div class="bill-details-section">
+                    <div class="bill-details-header">
+                        <h3>Bill Details</h3>
+                    </div>
+                    
+                    <div class="bill-summary">
+                        <div class="bill-row">
+                            <span>Bill Amount</span>
+                            <span class="amount">₹ <span id="billAmount">0.00</span></span>
+                        </div>
+                        <div class="bill-row">
+                            <span>Total Payable Amount</span>
+                            <span class="amount">₹ <span id="totalPayableAmount">0.00</span></span>
+                        </div>
+                        <div class="bill-row">
+                            <span>PG Charge</span>
+                            <span class="amount">As Applicable</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bill-info-table">
+                        <table class="info-table">
+                            <tr>
+                                <th>Consumer Number</th>
+                                <th>Bill Number</th>
+                                <th>Payable Amount</th>
+                            </tr>
+                            <tr id="selectedBillInfo">
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="payment-mode-section">
+                    <div class="mode-instruction">
+                        <span class="warning-icon">⚠️</span>
+                        <span>Kindly select your mode of payment</span>
+                    </div>
+                    
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMode" value="credit" checked>
+                            <span>Credit Card</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMode" value="debit">
+                            <span>Debit Card</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="payment-buttons">
+                    <button onclick="showCardDetails()" class="btn-pay-now">Pay Now</button>
+                    <button onclick="showHome()" class="btn-back-home">Back to Home</button>
+                </div>
+            </div>
+            
+            <!-- Card Details Section -->
+            <div id="cardDetailsSection" class="section" style="display: none;">
+                <div class="section-header blue-header">
+                    <h2>Payment Screen 🔧</h2>
+                </div>
+                
+                <div class="payment-card-section">
+                    <h3>Pay by Credit Card</h3>
+                    
+                    <div class="card-logos">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='25' viewBox='0 0 40 25'%3E%3Crect width='40' height='25' rx='4' fill='%231434CB'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-size='8' font-weight='bold'%3EVISA%3C/text%3E%3C/svg%3E" alt="VISA">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='25' viewBox='0 0 40 25'%3E%3Crect width='40' height='25' rx='4' fill='%23EB001B'/%3E%3Ccircle cx='15' cy='12.5' r='8' fill='%23EB001B'/%3E%3Ccircle cx='25' cy='12.5' r='8' fill='%23FF5F00'/%3E%3C/svg%3E" alt="MasterCard">
+                    </div>
+                    
+                    <form id="cardDetailsForm">
+                        <div class="card-form-row">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="Enter card number" maxlength="19" required>
+                            </div>
+                            <div class="payment-amount-box">
+                                <div class="amount-label">Payment Amount</div>
+                                <div class="amount-value">₹ <span id="cardPaymentAmount">0.00</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-form-row">
+                            <div class="form-group">
+                                <label for="expiryMonth">Expiration Date</label>
+                                <div class="expiry-inputs">
+                                    <input type="text" id="expiryMonth" name="expiryMonth" placeholder="Month" maxlength="2" required>
+                                    <input type="text" id="expiryYear" name="expiryYear" placeholder="Year" maxlength="2" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV/ CVC</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="" maxlength="3" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardHolderName">Card Holder Name</label>
+                            <input type="text" id="cardHolderName" name="cardHolderName" placeholder="Enter card holder name" required>
+                        </div>
+                        
+                        <div class="card-form-buttons">
+                            <button type="submit" class="btn-make-payment">Make Payment</button>
+                            <button type="button" onclick="showPayment()" class="btn-cancel">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Transaction Success Section -->
+            <div id="transactionSection" class="section" style="display: none;">
+                <div class="section-header blue-header">
+                    <h2>Payment Done Successfully ✓</h2>
+                </div>
+                
+                <div class="transaction-amount">
+                    <h3>Total amount paid: ₹<span id="paidAmount">0.00</span></h3>
+                </div>
+                
+                <div class="transaction-details">
+                    <div class="transaction-header blue-header">
+                        <h3>KSEB ONLINE PAYMENT - TRANSACTION DETAILS</h3>
+                    </div>
+                    
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction Number</th>
+                                <th>Receipt Number</th>
+                                <th>Transaction Date</th>
+                                <th>Transaction type</th>
+                                <th>Payment Type</th>
+                                <th>Payment Gateway</th>
+                                <th>Section</th>
+                                <th>Consumer Number</th>
+                                <th>Paid Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="transaction-buttons">
+                    <button onclick="showHome()" class="btn-back-home">Back to Home</button>
+                    <button onclick="downloadReceipt()" class="btn-download">Download</button>
+                </div>
+            </div>
+            
+            <!-- Register Complaint Section -->
+            <div id="registerComplaintSection" class="section" style="display: none;">
+                <h2>Register Complaint/Service</h2>
+                <form id="complaintForm">
+                    <div class="form-group">
+                        <label for="complaintType">Complaint/Service Type:</label>
+                        <select id="complaintType" name="complaintType" onchange="updateCategory()" required>
+                            <option value="">Select Type</option>
+                            <option value="billing">Billing Related</option>
+                            <option value="voltage">Voltage Related</option>
+                            <option value="disruption">Frequent Disruption</option>
+                            <option value="streetlight">Street Light Related</option>
+                            <option value="pole">Pole Related</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactPerson">Contact Person:</label>
+                        <input type="text" id="contactPerson" name="contactPerson" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="landmark">Landmark:</label>
+                        <input type="text" id="landmark" name="landmark" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="consumerNo">Consumer Number:</label>
+                        <input type="text" id="consumerNo" name="consumerNo" placeholder="13 digit number" maxlength="13" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problemDescription">Problem Description:</label>
+                        <textarea id="problemDescription" name="problemDescription" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="complaintMobile">Mobile Number:</label>
+                        <input type="text" id="complaintMobile" name="complaintMobile" placeholder="10 digit number" maxlength="10" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address:</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="submit">Submit Complaint</button>
+                        <button type="button" onclick="resetComplaintForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Complaint Success Section -->
+            <div id="complaintSuccessSection" class="section" style="display: none;">
+                <h2 style="color: green;">Complaint Registered Successfully!</h2>
+                <div id="complaintDetails"></div>
+                <button onclick="showHome()">Back to Home</button>
+            </div>
+            
+            <!-- Complaint Status Section -->
+            <div id="complaintStatusSection" class="section" style="display: none;">
+                <h2>Complaint Status</h2>
+                <div class="status-search">
+                    <input type="text" id="searchComplaintId" placeholder="Enter Complaint ID">
+                    <button onclick="searchComplaint()">Search</button>
+                </div>
+                <div id="complaintStatusResult"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>

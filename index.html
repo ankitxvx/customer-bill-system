@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Form -->
+        <div class="login-form">
+            <h2>Quick EBill Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userId">User ID:</label>
+                    <input type="text" id="userId" name="userId" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            
+            <div class="register-link">
+                <p>Don't have an account? <a href="#" onclick="showRegistration()">Register here</a></p>
+            </div>
+        </div>
+        
+        <!-- Registration Form -->
+        <div class="registration-form" id="registrationForm" style="display: none;">
+            <div class="header-section">
+                <h1>Register New User</h1>
+            </div>
+            
+            <form id="customerRegistrationForm">
+                <div class="section-header">
+                    <h3>Consumer Details</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="consumerId"><span class="required">*</span> Consumer Number:</label>
+                        <input type="text" id="consumerId" name="consumerId" placeholder="Consumer Number" maxlength="13" required>
+                    </div>
+                    
+                    <div class="form-group half-width">
+                        <label for="billNumber"><span class="required">*</span> Bill Number:</label>
+                        <input type="text" id="billNumber" name="billNumber" placeholder="last 5 digits" maxlength="5" required>
+                    </div>
+                </div>
+                
+                <div class="section-header">
+                    <h3>User Details</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="title">Title:</label>
+                        <select id="title" name="title" required>
+                            <option value="">Please Select</option>
+                            <option value="Mr">Mr</option>
+                            <option value="Mrs">Mrs</option>
+                            <option value="Ms">Ms</option>
+                            <option value="Dr">Dr</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group half-width">
+                        <label for="customerName"><span class="required">*</span> Name:</label>
+                        <input type="text" id="customerName" name="customerName" placeholder="Enter your Name" maxlength="50" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="email"><span class="required">*</span> Email Id:</label>
+                        <input type="email" id="email" name="email" placeholder="Email address" required>
+                    </div>
+                    
+                    <div class="form-group half-width">
+                        <label for="mobile"><span class="required">*</span> Mobile Number:</label>
+                        <div class="mobile-input">
+                            <select id="countryCode" name="countryCode" required>
+                                <option value="0091">0091- INDIA</option>
+                                <option value="001">001- US</option>
+                                <option value="0044">0044- UK</option>
+                            </select>
+                            <input type="text" id="mobileNumber" name="mobileNumber" placeholder="Mobile Number" maxlength="10" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-header">
+                    <h3>Login Details</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="regUserId"><span class="required">*</span> User Id:</label>
+                        <input type="text" id="regUserId" name="regUserId" minlength="5" maxlength="20" required>
+                    </div>
+                    
+                    <div class="form-group half-width">
+                        <label for="regPassword"><span class="required">*</span> Password:</label>
+                        <input type="password" id="regPassword" name="regPassword" maxlength="30" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half-width"></div>
+                    <div class="form-group half-width">
+                        <label for="confirmPassword"><span class="required">*</span> Confirm Password:</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" maxlength="30" required>
+                    </div>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="reset" class="btn-reset">Reset</button>
+                    <button type="submit" class="btn-register">Register</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage" style="display: none;">
+            <div class="header-section">
+                <h1>Registered Successfully</h1>
+            </div>
+            
+            <div class="success-content">
+                <h2>Thank you for registering with Ebill Application</h2>
+                <div id="registrationDetails"></div>
+                <button onclick="showLogin()" class="btn-back">Back to Login</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
